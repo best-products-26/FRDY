@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRDY — A Colorful Private Chronicle &amp; Commonplace Ledger</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Classic Editorial, Hand-Written & Typewriter Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        masthead: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['"Lora"', 'Georgia', 'serif'],
+                        mono: ['"Courier Prime"', 'Courier', 'monospace'],
+                        script: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        paper: {
+                            base: 'var(--paper-base)',
+                            linen: 'var(--paper-linen)',
+                            deep: 'var(--paper-deep)',
+                            rule: 'var(--paper-rule)',
+                            ruleDark: 'var(--paper-rule-dark)'
+                        },
+                        ink: {
+                            espresso: 'var(--ink-espresso)',
+                            sepia: 'var(--ink-sepia)',
+                            faded: 'var(--ink-faded)',
+                            vermilion: 'var(--ink-vermilion)',
+                            vermilionHover: 'var(--ink-vermilion-hover)',
+                            cobalt: 'var(--ink-cobalt)',
+                            emerald: 'var(--ink-emerald)',
+                            marigold: 'var(--ink-marigold)',
+                            plum: 'var(--ink-plum)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ================================================================== */
+        /* 1. CHROMOLITHOGRAPH DAY & CANDLELIGHT NIGHT CSS CUSTOM PROPERTIES  */
+        /* ================================================================== */
+        :root {
+            --paper-base: #FAF4E6;
+            --paper-linen: #F3E8D2;
+            --paper-deep: #E8D9BC;
+            --paper-rule: #D2C1A3;
+            --paper-rule-dark: #9D8A6C;
+
+            --ink-espresso: #231912;
+            --ink-sepia: #5E4B3C;
+            --ink-faded: #867260;
+
+            /* Rich Hand-Tinted Victorian Printmaker Inks */
+            --ink-vermilion: #C0392B;
+            --ink-vermilion-hover: #992B20;
+            --ink-cobalt: #1F4E78;
+            --ink-emerald: #236B48;
+            --ink-marigold: #C88A1E;
+            --ink-plum: #6C3461;
+
+            --shadow-ink: #231912;
+            --card-tint-cobalt: rgba(31, 78, 120, 0.06);
+            --card-tint-emerald: rgba(35, 107, 72, 0.07);
+            --card-tint-marigold: rgba(200, 138, 30, 0.09);
+            --card-tint-vermilion: rgba(192, 57, 43, 0.06);
+            --card-tint-plum: rgba(108, 52, 97, 0.07);
+        }
+
+        body.candlelight-mode {
+            --paper-base: #1A1410;
+            --paper-linen: #241C16;
+            --paper-deep: #2F251D;
+            --paper-rule: #46382C;
+            --paper-rule-dark: #6B5644;
+
+            --ink-espresso: #F5EBD8;
+            --ink-sepia: #CBB99E;
+            --ink-faded: #99856C;
+
+            /* Glowing Candlelit Chromolithograph Inks */
+            --ink-vermilion: #E56452;
+            --ink-vermilion-hover: #F27968;
+            --ink-cobalt: #68A6DF;
+            --ink-emerald: #54B483;
+            --ink-marigold: #E8AB3B;
+            --ink-plum: #C27AB5;
+
+            --shadow-ink: #0D0907;
+            --card-tint-cobalt: rgba(104, 166, 223, 0.10);
+            --card-tint-emerald: rgba(84, 180, 131, 0.10);
+            --card-tint-marigold: rgba(232, 171, 59, 0.12);
+            --card-tint-vermilion: rgba(229, 100, 82, 0.10);
+            --card-tint-plum: rgba(194, 122, 181, 0.11);
+        }
+
+        /* ================================================================== */
+        /* 2. TACTILE PARCHMENT TEXTURE & CHROMOLITHOGRAPH BORDERS             */
+        /* ================================================================== */
+        body {
+            background-color: var(--paper-base);
+            color: var(--ink-espresso);
+            font-family: 'Lora', Georgia, serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            background-image:
+                radial-gradient(rgba(192, 57, 43, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(31, 78, 120, 0.04) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(243, 232, 210, 0.32), transparent 35%, rgba(232, 217, 188, 0.35));
+            background-size: 28px 28px, 41px 41px, 100% 100%;
+            background-position: 0 0, 14px 19px, 0 0;
+        }
+
+        body.candlelight-mode {
+            background-image:
+                radial-gradient(rgba(232, 171, 59, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(104, 166, 223, 0.03) 1px, transparent 0),
+                radial-gradient(circle at 50% 0%, rgba(232, 171, 59, 0.08), transparent 65%);
+        }
+
+        /* Multicolored Victorian Chromolithograph Divider Strip */
+        .chromo-ribbon {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--ink-vermilion) 0px,
+                var(--ink-vermilion) 24px,
+                var(--ink-marigold) 24px,
+                var(--ink-marigold) 48px,
+                var(--ink-emerald) 48px,
+                var(--ink-emerald) 72px,
+                var(--ink-cobalt) 72px,
+                var(--ink-cobalt) 96px,
+                var(--ink-plum) 96px,
+                var(--ink-plum) 120px
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--paper-linen); }
+        ::-webkit-scrollbar-thumb { background: var(--paper-rule-dark); border: 1px solid var(--paper-linen); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ink-sepia); }
+
+        /* Classic Book Drop Cap */
+        .editorial-dropcap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 900;
+            font-size: 3.15rem;
+            line-height: 0.82;
+            padding-top: 0.14rem;
+            padding-right: 0.55rem;
+            padding-bottom: 0.05rem;
+            color: var(--ink-vermilion);
+        }
+
+        /* Rubber-Stamp & Wax Seal Animations */
+        @keyframes stampPress {
+            0% { transform: scale(1.2) rotate(-5deg); opacity: 0.65; }
+            60% { transform: scale(0.95) rotate(-1.5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-2.5deg); opacity: 1; }
+        }
+        .stamp-endorsed {
+            transform: rotate(-2.5deg);
+            animation: stampPress 0.25s ease-out forwards;
+        }
+
+        .rubber-seal {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border-width: 2px;
+            border-style: double;
+            padding: 0.15rem 0.55rem;
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transform: rotate(-1.5deg);
+        }
+
+        /* Postage Stamp Perforated Edge Effect */
+        .postage-badge {
+            border: 2px dashed currentColor;
+            padding: 2px 7px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Vintage Sepia & Hand-Tinted Photograph Plate */
+        .vintage-plate img {
+            filter: sepia(12%) contrast(104%) saturate(106%);
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+        .vintage-plate:hover img {
+            filter: sepia(2%) contrast(105%) saturate(112%);
+        }
+
+        /* Polaroid Frame for Darkroom Roll */
+        .polaroid-card {
+            background-color: var(--paper-linen);
+            border: 1px solid var(--paper-rule-dark);
+            box-shadow: 3px 4px 0px var(--shadow-ink);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-3px) rotate(0deg) !important;
+            box-shadow: 5px 7px 0px var(--ink-cobalt);
+        }
+
+        /* Ruled Stationery Lines inside Writing Desk */
+        .stationery-textarea {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 27px,
+                rgba(157, 138, 108, 0.35) 28px
+            );
+            line-height: 28px;
+        }
+
+        /* Hard Ink Offset Shadow */
+        .ink-box-shadow {
+            box-shadow: 4px 4px 0px var(--shadow-ink);
+        }
+        .ink-box-shadow-sm {
+            box-shadow: 2px 2px 0px var(--shadow-ink);
+        }
+
+        /* ================================================================== */
+        /* 3. NEWSPAPER BROADSHEET PRINT STYLESHEET (@media print)            */
+        /* ================================================================== */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #111111 !important;
+                font-size: 11pt;
+            }
+            .no-print,
+            aside,
+            button,
+            form,
+            #parchment-toast-area,
+            #register-modal,
+            #expunge-modal,
+            #room-modal,
+            #almanac-modal {
+                display: none !important;
+            }
+            .print-full-width {
+                grid-column: span 12 / span 12 !important;
+                border-left: none !important;
+                padding-left: 0 !important;
+            }
+            #chronicle-entries-container {
+                column-count: 2;
+                column-gap: 2rem;
+                column-rule: 1px solid #888888;
+            }
+            #chronicle-entries-container article {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem;
+                border-bottom: 1px solid #333333 !important;
+            }
+            .ink-box-shadow, .ink-box-shadow-sm {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-ink-vermilion selection:text-paper-base">
+
+    <!-- Top Chromolithograph Decorative Print Ribbon -->
+    <div class="chromo-ribbon w-full"></div>
+
+    <!-- Main Broadsheet Page Wrapper -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+        <!-- ============================================================== -->
+        <!-- 1. COLORFUL CHROMOLITHOGRAPH BROADSHEET MASTHEAD               -->
+        <!-- ============================================================== -->
+        <header class="border-t-4 border-b-4 border-double border-ink-espresso pt-3.5 pb-3.5 mb-6 bg-paper-linen/45 px-4 sm:px-6">
+            <!-- Top Folio Metadata & Utility Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-ink-sepia border-b border-paper-rule pb-2.5 mb-3">
+                <div class="flex items-center gap-2">
+                    <span id="connection-indicator" class="inline-block w-2.5 h-2.5 bg-ink-marigold" title="Telegraph Line Status"></span>
+                    <span id="connection-status-text" class="font-bold text-ink-espresso">Establishing Telegraph…</span>
+                    <span class="hidden sm:inline text-ink-faded">|</span>
+                    <button
+                        id="open-room-modal-btn"
+                        type="button"
+                        title="Create or join a private passcode room with friends"
+                        class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-ink-cobalt text-ink-cobalt hover:bg-ink-cobalt hover:text-paper-base font-bold transition cursor-pointer"
+                    >
+                        <span>&#128273; Room:</span>
+                        <span id="active-room-label">COMMON-FOLIO</span>
+                    </button>
+                </div>
+
+                <div id="formal-date-display" class="font-bold text-ink-vermilion text-center">
+                    <!-- Populated dynamically with formal date -->
+                </div>
+
+                <!-- Interactive Editorial Utility Toggles -->
+                <div class="flex items-center gap-2 no-print">
+                    <button
+                        id="toggle-sound-btn"
+                        type="button"
+                        title="Toggle mechanical typewriter and rubber-stamp audio"
+                        class="px-2 py-0.5 border border-paper-ruleDark hover:border-ink-emerald text-ink-sepia hover:text-ink-emerald font-bold transition cursor-pointer"
+                    >
+                        &#9835; Press Sounds: Off
+                    </button>
+                    <button
+                        id="toggle-theme-btn"
+                        type="button"
+                        title="Switch between Colorful Day Print and Candlelight Night Mode"
+                        class="px-2 py-0.5 border border-ink-marigold text-ink-marigold hover:bg-ink-marigold hover:text-paper-base font-bold transition cursor-pointer"
+                    >
+                        &#9789; Candlelight
+                    </button>
+                    <button
+                        id="print-edition-btn"
+                        type="button"
+                        title="Print today's broadsheet as a multi-column newspaper"
+                        class="hidden sm:inline-block px-2 py-0.5 border border-ink-plum text-ink-plum hover:bg-ink-plum hover:text-paper-base font-bold transition cursor-pointer"
+                    >
+                        &#128424; Print Edition
+                    </button>
+                </div>
+            </div>
+
+            <!-- Central Monumental Colorful Masthead -->
+            <div class="text-center py-2 sm:py-3 relative">
+                <div class="flex items-center justify-center gap-3 mb-1">
+                    <span class="text-ink-vermilion text-xs sm:text-sm">&#10022;</span>
+                    <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.26em] text-ink-cobalt font-bold">
+                        Chromolithograph &amp; Commonplace Edition &middot; <span id="masthead-entry-count">Vol. I &middot; 0 Dispatches</span>
+                    </p>
+                    <span class="text-ink-emerald text-xs sm:text-sm">&#10022;</span>
+                </div>
+
+                <h1 class="font-masthead font-black text-5xl sm:text-6xl md:text-7xl tracking-[0.22em] text-ink-espresso uppercase leading-none pl-[0.22em]">
+                    <span class="text-ink-vermilion">F</span><span class="text-ink-cobalt">R</span><span class="text-ink-emerald">D</span><span class="text-ink-marigold">Y</span>
+                </h1>
+
+                <p class="font-body italic text-sm sm:text-base text-ink-sepia mt-2">
+                    &ldquo;A Hand-Tinted Chronicle, Ballot Ledger &amp; Almanac for Close Companions&rdquo;
+                </p>
+            </div>
+
+            <!-- Bottom Masthead Action & Correspondent Strip -->
+            <div class="mt-3 pt-2.5 border-t border-paper-rule flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono no-print">
+                <!-- Current Signed Correspondent -->
+                <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
+                    <span class="uppercase tracking-wider text-ink-sepia">Signed as:</span>
+                    <span id="masthead-author-badge" class="inline-flex items-center gap-2 px-2.5 py-0.5 border-2 border-ink-espresso bg-paper-base font-bold text-ink-espresso">
+                        <span id="masthead-ink-swatch" class="w-2.5 h-2.5 inline-block" style="background-color: #C0392B;"></span>
+                        <span id="masthead-author-name">Correspondent</span>
+                    </span>
+                    <button
+                        id="copy-folio-id-btn"
+                        type="button"
+                        title="Copy your full Ledger Folio ID"
+                        class="text-ink-cobalt hover:text-ink-vermilion underline decoration-dotted underline-offset-4 cursor-pointer transition font-bold"
+                    >
+                        Folio ID: <span id="masthead-folio-id">…</span>
+                    </button>
+                </div>
+
+                <!-- Editorial Controls -->
+                <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap justify-center">
+                    <button
+                        id="open-register-btn"
+                        type="button"
+                        class="px-3 py-1 border-2 border-ink-cobalt bg-paper-base hover:bg-ink-cobalt hover:text-paper-base text-ink-cobalt font-bold uppercase tracking-wider text-[11px] transition cursor-pointer"
+                    >
+                        &#9998; Sign the Register
+                    </button>
+                    <button
+                        id="copy-ledger-link-btn"
+                        type="button"
+                        class="px-3 py-1 border-2 border-ink-emerald bg-paper-base hover:bg-ink-emerald hover:text-paper-base text-ink-emerald font-bold uppercase tracking-wider text-[11px] transition cursor-pointer"
+                    >
+                        &#9993; Invite Friends Link
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================================================== -->
+        <!-- 2. PINNED "FRONT PAGE BULLETIN" BANNER (DYNAMICALLY SHOWN)     -->
+        <!-- ============================================================== -->
+        <section id="front-page-bulletin-section" class="hidden mb-7 border-2 border-ink-marigold bg-paper-linen ink-box-shadow relative overflow-hidden">
+            <div class="bg-ink-marigold text-paper-base px-4 py-1.5 flex items-center justify-between font-mono text-xs uppercase tracking-widest font-bold">
+                <div class="flex items-center gap-2">
+                    <span>&#9733; Front Page Bulletin &middot; Pinned Notice</span>
+                </div>
+                <button
+                    id="unpin-bulletin-btn"
+                    type="button"
+                    class="no-print text-[11px] underline hover:opacity-80 cursor-pointer"
+                >
+                    Unpin Notice &times;
+                </button>
+            </div>
+            <div id="front-page-bulletin-content" class="p-4 sm:p-5">
+                <!-- Populated dynamically with the pinned dispatch -->
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 3. TWO-COLUMN ASYMMETRIC BROADSHEET LAYOUT                     -->
+        <!-- ============================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT COLUMN (5 of 12 cols on lg, sticky): DISPATCH & BALLOT DESK, INDEX, ALMANAC & MEMBERS -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-5 space-y-6 no-print">
+
+                <!-- A. THE DISPATCH & BALLOT DESK -->
+                <section aria-labelledby="desk-heading" class="bg-paper-linen border-2 border-ink-espresso ink-box-shadow">
+                    <!-- Desk Header -->
+                    <div class="bg-ink-cobalt text-paper-base px-4 py-2.5 flex items-center justify-between border-b-2 border-ink-espresso">
+                        <div>
+                            <h2 id="desk-heading" class="font-masthead font-bold text-lg tracking-wide uppercase">
+                                The Press &amp; Ballot Desk
+                            </h2>
+                        </div>
+                        <span class="font-mono text-xs px-2 py-0.5 bg-paper-base text-ink-cobalt font-bold uppercase">
+                            Slip No. <span id="next-slip-number">001</span>
+                        </span>
+                    </div>
+
+                    <!-- Mode Switcher Tabs: Chronicle Dispatch vs. Official Ballot Slip -->
+                    <div class="grid grid-cols-2 border-b-2 border-paper-ruleDark font-mono text-xs uppercase tracking-wider font-bold">
+                        <button
+                            type="button"
+                            id="mode-tab-dispatch"
+                            class="py-2.5 px-3 bg-paper-linen text-ink-vermilion border-b-2 border-ink-vermilion flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                            <span>&#9997; Chronicle Entry</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="mode-tab-ballot"
+                            class="py-2.5 px-3 bg-paper-deep/60 text-ink-sepia hover:text-ink-cobalt flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                            <span>&#9745; Issue Ballot Slip</span>
+                        </button>
+                    </div>
+
+                    <div class="p-5">
+                        <!-- FORM 1: CHRONICLE DISPATCH FORM -->
+                        <form id="dispatch-form" class="space-y-3.5">
+                            <!-- Headline & Location Postmark Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="dispatch-headline-input" class="block font-mono text-[10px] uppercase tracking-widest text-ink-cobalt font-bold mb-1">
+                                        Headline <span class="font-normal italic lowercase text-ink-faded">(opt.)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="dispatch-headline-input"
+                                        maxlength="85"
+                                        placeholder="Evening Tea Notes…"
+                                        class="w-full bg-paper-base border border-paper-ruleDark focus:border-ink-cobalt focus:outline-none px-2.5 py-1.5 font-masthead font-bold text-sm text-ink-espresso placeholder:font-normal placeholder:italic placeholder:text-ink-faded"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="dispatch-location-input" class="block font-mono text-[10px] uppercase tracking-widest text-ink-vermilion font-bold mb-1">
+                                        Location Postmark <span class="font-normal italic lowercase text-ink-faded">(opt.)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="dispatch-location-input"
+                                        maxlength="40"
+                                        placeholder="e.g., Ahmedabad / Café"
+                                        class="w-full bg-paper-base border border-paper-ruleDark focus:border-ink-vermilion focus:outline-none px-2.5 py-1.5 font-mono text-xs text-ink-espresso placeholder:italic placeholder:text-ink-faded"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Colorful Mood / Category Stamp Selector -->
+                            <div>
+                                <span class="block font-mono text-[10px] uppercase tracking-widest text-ink-sepia font-bold mb-1.5">
+                                    Affix Chromo Mood Seal
+                                </span>
+                                <div id="mood-seal-selector" class="flex flex-wrap gap-1.5">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Main Dispatch Body -->
+                            <div>
+                                <label for="dispatch-body-input" class="block font-mono text-[10px] uppercase tracking-widest text-ink-sepia font-bold mb-1">
+                                    Chronicle Entry
+                                </label>
+                                <textarea
+                                    id="dispatch-body-input"
+                                    rows="4"
+                                    placeholder="Inscribe your story, reflection, or news for the circle…"
+                                    class="w-full bg-paper-base border border-paper-ruleDark focus:border-ink-espresso focus:outline-none px-3 py-2 font-body text-sm text-ink-espresso placeholder:italic placeholder:text-ink-faded resize-y stationery-textarea"
+                                ></textarea>
+                            </div>
+
+                            <!-- Optional Plate / Photograph URL Drawer -->
+                            <div>
+                                <button
+                                    type="button"
+                                    id="toggle-plate-drawer-btn"
+                                    class="font-mono text-xs font-bold text-ink-emerald hover:text-ink-cobalt underline decoration-dotted underline-offset-4 flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <span>&#128247; + Attach Illustrated Plate / Photograph URL</span>
+                                </button>
+
+                                <div id="plate-drawer" class="hidden mt-2.5 p-3 bg-paper-base border-2 border-dashed border-ink-emerald/60 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <label for="dispatch-image-input" class="font-mono text-[10px] uppercase tracking-widest text-ink-emerald font-bold">
+                                            Photograph Image URL
+                                        </label>
+                                        <button type="button" id="clear-plate-btn" class="hidden font-mono text-[10px] uppercase text-ink-vermilion hover:underline cursor-pointer">
+                                            Remove
+                                        </button>
+                                    </div>
+                                    <input
+                                        type="url"
+                                        id="dispatch-image-input"
+                                        placeholder="https://example.com/photograph.jpg"
+                                        class="w-full bg-paper-linen border border-paper-rule px-2.5 py-1.5 font-mono text-xs text-ink-espresso placeholder:text-ink-faded focus:border-ink-emerald focus:outline-none"
+                                    >
+                                    <input
+                                        type="text"
+                                        id="dispatch-caption-input"
+                                        maxlength="80"
+                                        placeholder="Optional handwritten Polaroid caption…"
+                                        class="w-full bg-paper-linen border border-paper-rule px-2.5 py-1 font-script text-base text-ink-espresso placeholder:text-ink-faded focus:border-ink-emerald focus:outline-none"
+                                    >
+                                    <div id="plate-preview-box" class="hidden border border-paper-ruleDark p-2 bg-paper-linen vintage-plate">
+                                        <img id="plate-preview-img" src="" alt="Plate preview" class="w-full max-h-40 object-cover border border-paper-rule">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Dispatch Button -->
+                            <div class="pt-2.5 border-t border-paper-rule flex items-center justify-between gap-3">
+                                <label class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-marigold font-bold cursor-pointer">
+                                    <input type="checkbox" id="pin-on-publish-checkbox" class="accent-ink-marigold">
+                                    <span>&#9733; Pin to Front Page</span>
+                                </label>
+                                <button
+                                    type="submit"
+                                    id="publish-dispatch-btn"
+                                    disabled
+                                    class="px-4 py-2 bg-ink-vermilion hover:bg-ink-vermilionHover disabled:opacity-40 disabled:cursor-not-allowed text-paper-base font-mono font-bold uppercase tracking-widest text-xs border border-ink-espresso ink-box-shadow-sm active:translate-x-[1px] active:translate-y-[1px] transition cursor-pointer"
+                                >
+                                    Stamp &amp; Post
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- FORM 2: GROUP BALLOT / POLL SLIP FORM -->
+                        <form id="ballot-form" class="hidden space-y-3.5">
+                            <div class="p-2.5 bg-paper-base border-l-4 border-ink-marigold font-body italic text-xs text-ink-sepia">
+                                Issue an official group ballot slip to settle plans, dinner spots, or weekend adventures.
+                            </div>
+
+                            <div>
+                                <label for="ballot-question-input" class="block font-mono text-[10px] uppercase tracking-widest text-ink-cobalt font-bold mb-1">
+                                    Ballot Proposition / Question
+                                </label>
+                                <input
+                                    type="text"
+                                    id="ballot-question-input"
+                                    required
+                                    maxlength="120"
+                                    placeholder="e.g., Where shall we gather this Friday evening?"
+                                    class="w-full bg-paper-base border border-paper-ruleDark focus:border-ink-cobalt focus:outline-none px-3 py-2 font-masthead font-bold text-sm text-ink-espresso"
+                                >
+                            </div>
+
+                            <div class="space-y-2">
+                                <span class="block font-mono text-[10px] uppercase tracking-widest text-ink-sepia font-bold">
+                                    Candidate Choices (2 to 4 Options)
+                                </span>
+                                <input type="text" id="ballot-opt-1" required maxlength="60" placeholder="Choice I (e.g., Old City Heritage Walk)" class="w-full bg-paper-base border border-paper-ruleDark px-2.5 py-1.5 font-mono text-xs text-ink-espresso">
+                                <input type="text" id="ballot-opt-2" required maxlength="60" placeholder="Choice II (e.g., Riverside Chai & Books)" class="w-full bg-paper-base border border-paper-ruleDark px-2.5 py-1.5 font-mono text-xs text-ink-espresso">
+                                <input type="text" id="ballot-opt-3" maxlength="60" placeholder="Choice III (optional)" class="w-full bg-paper-base border border-paper-rule px-2.5 py-1.5 font-mono text-xs text-ink-espresso">
+                                <input type="text" id="ballot-opt-4" maxlength="60" placeholder="Choice IV (optional)" class="w-full bg-paper-base border border-paper-rule px-2.5 py-1.5 font-mono text-xs text-ink-espresso">
+                            </div>
+
+                            <div class="pt-2 border-t border-paper-rule flex justify-end">
+                                <button
+                                    type="submit"
+                                    class="px-4 py-2 bg-ink-cobalt hover:opacity-90 text-paper-base font-mono font-bold uppercase tracking-widest text-xs border border-ink-espresso ink-box-shadow-sm cursor-pointer transition"
+                                >
+                                    &#9745; Issue Official Ballot
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- B. COLORFUL EDITION INDEX & ARCHIVE SEARCH -->
+                <section aria-labelledby="index-heading" class="bg-paper-base border-2 border-paper-ruleDark p-4">
+                    <h3 id="index-heading" class="font-masthead font-bold text-sm uppercase tracking-widest text-ink-espresso border-b-2 border-double border-paper-rule pb-2 mb-3 flex items-center justify-between">
+                        <span>Edition Index &amp; Drawers</span>
+                        <span class="text-ink-vermilion">&#10087;</span>
+                    </h3>
+
+                    <!-- Keyword Filter Input -->
+                    <div class="mb-3">
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="ledger-search-input"
+                                placeholder="Search entries, locations, or authors…"
+                                class="w-full bg-paper-linen border border-paper-ruleDark focus:border-ink-cobalt focus:outline-none pl-3 pr-8 py-1.5 font-mono text-xs text-ink-espresso placeholder:text-ink-faded"
+                            >
+                            <button
+                                type="button"
+                                id="clear-search-btn"
+                                title="Clear search"
+                                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-ink-vermilion font-bold cursor-pointer"
+                            >
+                                &times;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Color-Coded Ledger Filter Tabs -->
+                    <ul class="space-y-1.5 font-mono text-xs">
+                        <li>
+                            <button
+                                type="button"
+                                data-edition-filter="all"
+                                class="edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left font-bold bg-paper-linen border-l-4 border-ink-vermilion text-ink-espresso cursor-pointer"
+                            >
+                                <span>I. Complete Chronicle</span>
+                                <span id="count-all" class="text-ink-vermilion font-bold">[0]</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                data-edition-filter="ballots"
+                                class="edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left text-ink-sepia hover:text-ink-espresso hover:bg-paper-linen/60 border-l-4 border-transparent cursor-pointer"
+                            >
+                                <span>II. Official Ballots</span>
+                                <span id="count-ballots" class="text-ink-cobalt font-bold">[0]</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                data-edition-filter="darkroom"
+                                class="edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left text-ink-sepia hover:text-ink-espresso hover:bg-paper-linen/60 border-l-4 border-transparent cursor-pointer"
+                            >
+                                <span>III. Darkroom Roll (Gallery)</span>
+                                <span id="count-darkroom" class="text-ink-emerald font-bold">[0]</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button
+                                type="button"
+                                data-edition-filter="keepsakes"
+                                class="edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left text-ink-sepia hover:text-ink-espresso hover:bg-paper-linen/60 border-l-4 border-transparent cursor-pointer"
+                            >
+                                <span>IV. My Keepsake Drawer</span>
+                                <span id="count-keepsakes" class="text-ink-marigold font-bold">[0]</span>
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- C. SHARED ALMANAC & GATHERINGS LEDGER -->
+                <section aria-labelledby="almanac-heading" class="bg-paper-linen border-2 border-ink-emerald p-4 ink-box-shadow-sm">
+                    <div class="flex items-center justify-between border-b border-ink-emerald/40 pb-2 mb-3">
+                        <div>
+                            <h3 id="almanac-heading" class="font-masthead font-bold text-base uppercase tracking-wider text-ink-emerald">
+                                &#9737; Shared Almanac
+                            </h3>
+                            <p class="font-mono text-[10px] text-ink-sepia">Upcoming gatherings &amp; RSVPs</p>
+                        </div>
+                        <button
+                            type="button"
+                            id="open-almanac-modal-btn"
+                            class="px-2.5 py-1 bg-ink-emerald text-paper-base font-mono font-bold text-[10px] uppercase tracking-wider hover:opacity-90 cursor-pointer"
+                        >
+                            + Add Date
+                        </button>
+                    </div>
+
+                    <div id="almanac-events-list" class="space-y-3">
+                        <p class="font-body italic text-xs text-ink-faded">No gatherings scheduled on the almanac yet.</p>
+                    </div>
+                </section>
+
+                <!-- D. THE MEMBERS' ROLL -->
+                <section aria-labelledby="roll-heading" class="bg-paper-base border-2 border-paper-ruleDark p-4">
+                    <div class="flex items-center justify-between border-b border-paper-rule pb-2 mb-3">
+                        <h3 id="roll-heading" class="font-masthead font-bold text-sm uppercase tracking-widest text-ink-plum">
+                            The Members&rsquo; Roll
+                        </h3>
+                        <span id="roll-member-count" class="font-mono text-[11px] font-bold text-ink-plum">1 Registered</span>
+                    </div>
+                    <ul id="members-roll-list" class="divide-y divide-dotted divide-paper-rule font-body text-sm">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </section>
+
+            </aside>
+
+            <!-- RIGHT COLUMN (7 of 12 cols on lg): THE CHRONICLE STREAM & DARKROOM ROLL -->
+            <main class="lg:col-span-7 lg:border-l-2 lg:border-paper-rule lg:pl-8 print-full-width">
+
+                <!-- Chronicle Section Header -->
+                <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-4 border-double border-ink-espresso pb-2.5 mb-6">
+                    <div>
+                        <h2 id="chronicle-section-title" class="font-masthead font-black text-2xl sm:text-3xl text-ink-espresso tracking-tight">
+                            The Chronicle Stream
+                        </h2>
+                    </div>
+                    <p id="chronicle-filter-caption" class="font-mono text-xs uppercase tracking-wider font-bold text-ink-vermilion">
+                        Complete Chromolithograph Folio
+                    </p>
+                </div>
+
+                <!-- Entries / Darkroom Container -->
+                <div id="chronicle-entries-container" class="space-y-8">
+                    <div class="border-2 border-paper-ruleDark bg-paper-linen/60 p-10 text-center space-y-2">
+                        <p class="font-masthead italic text-lg text-ink-espresso">Inking the Printing Press…</p>
+                        <p class="font-mono text-xs text-ink-sepia">Retrieving dispatches from the archive.</p>
+                    </div>
+                </div>
+
+                <!-- Broadsheet Colophon Footer -->
+                <footer class="mt-12 pt-5 border-t-4 border-double border-paper-ruleDark text-center space-y-2">
+                    <div class="flex items-center justify-center gap-3 text-base">
+                        <span class="text-ink-vermilion">&#10087;</span>
+                        <span class="text-ink-cobalt">&#10022;</span>
+                        <span class="text-ink-emerald">&#10087;</span>
+                    </div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-sepia">
+                        Printed Exclusively for Companions of FRDY &middot; Chromolithograph Press
+                    </p>
+                </footer>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bottom Chromolithograph Decorative Ribbon -->
+    <div class="chromo-ribbon w-full mt-8"></div>
+
+    <!-- ================================================================== -->
+    <!-- 4. PARCHMENT TOAST NOTIFICATION AREA                               -->
+    <!-- ================================================================== -->
+    <div id="parchment-toast-area" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- ================================================================== -->
+    <!-- 5. MODAL: SIGN THE REGISTER (PEN NAME & INK STAMP COLOR)           -->
+    <!-- ================================================================== -->
+    <div id="register-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 no-print">
+        <div class="bg-paper-base border-2 border-ink-espresso ink-box-shadow w-full max-w-md p-6">
+            <div class="flex items-center justify-between border-b-2 border-double border-paper-ruleDark pb-3 mb-4">
+                <div>
+                    <h3 class="font-masthead font-bold text-xl text-ink-cobalt">Sign the Members&rsquo; Register</h3>
+                    <p class="font-mono text-[11px] text-ink-sepia">Choose your pen name &amp; chromo ink stamp</p>
+                </div>
+                <button id="close-register-modal-btn" type="button" class="font-mono text-xl text-ink-sepia hover:text-ink-vermilion px-2 cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <form id="register-form" class="space-y-5">
+                <div>
+                    <label for="pen-name-input" class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-1.5">
+                        Correspondent Pen Name
+                    </label>
+                    <input
+                        type="text"
+                        id="pen-name-input"
+                        required
+                        maxlength="34"
+                        placeholder="e.g., Clara Oswald"
+                        class="w-full bg-paper-linen border border-paper-ruleDark focus:border-ink-cobalt focus:outline-none px-3 py-2 font-body font-semibold text-base text-ink-espresso"
+                    >
+                </div>
+
+                <div>
+                    <span class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-2">
+                        Personal Printmaker Ink
+                    </span>
+                    <div id="ink-swatch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="pt-3 border-t border-paper-rule flex items-center justify-end gap-3">
+                    <button type="button" id="cancel-register-btn" class="px-3.5 py-1.5 border border-paper-ruleDark text-ink-sepia hover:text-ink-espresso font-mono text-xs uppercase tracking-wider cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-1.5 bg-ink-cobalt hover:opacity-90 text-paper-base font-mono font-bold text-xs uppercase tracking-widest border border-ink-espresso cursor-pointer transition">
+                        Inscribe Name
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 6. MODAL: PRIVATE LEDGER ROOM / PASSCODE                           -->
+    <!-- ================================================================== -->
+    <div id="room-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 no-print">
+        <div class="bg-paper-base border-2 border-ink-espresso ink-box-shadow w-full max-w-md p-6">
+            <div class="flex items-center justify-between border-b-2 border-double border-paper-ruleDark pb-3 mb-4">
+                <div>
+                    <h3 class="font-masthead font-bold text-xl text-ink-vermilion">&#128273; Private Ledger Room</h3>
+                    <p class="font-mono text-[11px] text-ink-sepia">Switch to a secret passcode ledger for your group</p>
+                </div>
+                <button id="close-room-modal-btn" type="button" class="font-mono text-xl text-ink-sepia hover:text-ink-vermilion px-2 cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <form id="room-form" class="space-y-4">
+                <p class="font-body text-sm text-ink-espresso leading-relaxed">
+                    Enter any shared secret word or club code (e.g., <span class="font-mono font-bold text-ink-cobalt">MIDNIGHT-TEA</span>). Only friends using the exact same passcode will see this ledger&rsquo;s dispatches, ballots, and almanac.
+                </p>
+
+                <div>
+                    <label for="room-passcode-input" class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-1.5">
+                        Secret Ledger Passcode
+                    </label>
+                    <input
+                        type="text"
+                        id="room-passcode-input"
+                        maxlength="32"
+                        placeholder="Leave blank for Common Folio"
+                        class="w-full bg-paper-linen border border-paper-ruleDark focus:border-ink-vermilion focus:outline-none px-3 py-2 font-mono uppercase font-bold text-sm text-ink-espresso"
+                    >
+                </div>
+
+                <div class="pt-3 border-t border-paper-rule flex items-center justify-between gap-3">
+                    <button type="button" id="reset-common-room-btn" class="font-mono text-xs text-ink-sepia hover:text-ink-cobalt underline cursor-pointer">
+                        Return to Common Folio
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" id="cancel-room-btn" class="px-3 py-1.5 border border-paper-ruleDark text-ink-sepia font-mono text-xs uppercase cursor-pointer">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-4 py-1.5 bg-ink-vermilion hover:bg-ink-vermilionHover text-paper-base font-mono font-bold text-xs uppercase tracking-wider border border-ink-espresso cursor-pointer">
+                            Open Ledger
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 7. MODAL: ADD ALMANAC GATHERING / EVENT                            -->
+    <!-- ================================================================== -->
+    <div id="almanac-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 no-print">
+        <div class="bg-paper-base border-2 border-ink-espresso ink-box-shadow w-full max-w-md p-6">
+            <div class="flex items-center justify-between border-b-2 border-double border-paper-ruleDark pb-3 mb-4">
+                <div>
+                    <h3 class="font-masthead font-bold text-xl text-ink-emerald">&#9737; Inscribe Almanac Gathering</h3>
+                    <p class="font-mono text-[11px] text-ink-sepia">Schedule a meetup, dinner, birthday, or trip</p>
+                </div>
+                <button id="close-almanac-modal-btn" type="button" class="font-mono text-xl text-ink-sepia hover:text-ink-vermilion px-2 cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <form id="almanac-form" class="space-y-4">
+                <div>
+                    <label for="event-title-input" class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-1">
+                        Occasion Title
+                    </label>
+                    <input type="text" id="event-title-input" required maxlength="65" placeholder="e.g., Sunday Morning Chai & Heritage Walk" class="w-full bg-paper-linen border border-paper-ruleDark px-3 py-2 font-body font-bold text-sm text-ink-espresso">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="event-date-input" class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-1">
+                            Date &amp; Time
+                        </label>
+                        <input type="text" id="event-date-input" required maxlength="40" placeholder="e.g., Dec 12 · 7:30 PM" class="w-full bg-paper-linen border border-paper-ruleDark px-3 py-2 font-mono text-xs text-ink-espresso">
+                    </div>
+                    <div>
+                        <label for="event-venue-input" class="block font-mono text-xs uppercase tracking-widest text-ink-sepia font-bold mb-1">
+                            Venue / Place
+                        </label>
+                        <input type="text" id="event-venue-input" required maxlength="45" placeholder="e.g., Lucky Tea Stall" class="w-full bg-paper-linen border border-paper-ruleDark px-3 py-2 font-mono text-xs text-ink-espresso">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-paper-rule flex justify-end gap-3">
+                    <button type="button" id="cancel-almanac-btn" class="px-3.5 py-1.5 border border-paper-ruleDark text-ink-sepia font-mono text-xs uppercase cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-1.5 bg-ink-emerald hover:opacity-90 text-paper-base font-mono font-bold text-xs uppercase tracking-wider border border-ink-espresso cursor-pointer">
+                        Post to Almanac
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 8. MODAL: EXPUNGE ENTRY CONFIRMATION                               -->
+    <!-- ================================================================== -->
+    <div id="expunge-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4 no-print">
+        <div class="bg-paper-base border-2 border-ink-espresso ink-box-shadow w-full max-w-sm p-6 space-y-4">
+            <div class="border-b border-paper-rule pb-2.5">
+                <h3 class="font-masthead font-bold text-lg text-ink-vermilion">Expunge Entry from Ledger?</h3>
+            </div>
+            <p class="font-body text-sm text-ink-espresso leading-relaxed">
+                This will strike your entry and its marginalia permanently from this FRDY folio.
+            </p>
+            <div class="pt-2 flex justify-end gap-3">
+                <button type="button" id="cancel-expunge-btn" class="px-3.5 py-1.5 border border-paper-ruleDark text-ink-sepia hover:text-ink-espresso font-mono text-xs uppercase tracking-wider cursor-pointer">
+                    Retain Entry
+                </button>
+                <button type="button" id="confirm-expunge-btn" class="px-4 py-1.5 bg-ink-vermilion hover:bg-ink-vermilionHover text-paper-base font-mono font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Expunge
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- 9. FIREBASE, WEB AUDIO SYNTH & CHROMOLITHOGRAPH LEDGER SCRIPT      -->
+    <!-- ================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            signInAnonymously,
+            signInWithCustomToken,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            setDoc,
+            getDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            arrayUnion,
+            arrayRemove
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ------------------------------------------------------------------
+        // 1. Firebase Initialization
+        // ------------------------------------------------------------------
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'frdy-chromo-ledger';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : { apiKey: "demo", authDomain: "demo.firebaseapp.com", projectId: "demo" };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // ------------------------------------------------------------------
+        // 2. Chromolithograph Inks, Mood Seals & Ledger State
+        // ------------------------------------------------------------------
+        const INK_STAMPS = [
+            { name: 'Vermilion Red', hex: '#C0392B' },
+            { name: 'Prussian Cobalt', hex: '#1F4E78' },
+            { name: 'Botanical Emerald', hex: '#236B48' },
+            { name: 'Marigold Ochre', hex: '#C88A1E' },
+            { name: 'Aubergine Plum', hex: '#6C3461' },
+            { name: 'Espresso Press', hex: '#231912' }
+        ];
+
+        const MOOD_SEALS = [
+            { id: 'field-note', label: 'Field Note', colorVar: 'var(--ink-emerald)', tintVar: 'var(--card-tint-emerald)', borderClass: 'border-ink-emerald text-ink-emerald' },
+            { id: 'telegram', label: 'Urgent Telegram', colorVar: 'var(--ink-vermilion)', tintVar: 'var(--card-tint-vermilion)', borderClass: 'border-ink-vermilion text-ink-vermilion' },
+            { id: 'sunday-leisure', label: 'Sunday Leisure', colorVar: 'var(--ink-cobalt)', tintVar: 'var(--card-tint-cobalt)', borderClass: 'border-ink-cobalt text-ink-cobalt' },
+            { id: 'celebration', label: 'Celebration', colorVar: 'var(--ink-marigold)', tintVar: 'var(--card-tint-marigold)', borderClass: 'border-ink-marigold text-ink-marigold' },
+            { id: 'night-thought', label: 'Late Night Thought', colorVar: 'var(--ink-plum)', tintVar: 'var(--card-tint-plum)', borderClass: 'border-ink-plum text-ink-plum' }
+        ];
+
+        let currentUser = null;
+        let memberProfile = {
+            name: 'Correspondent',
+            color: INK_STAMPS[0].hex
+        };
+
+        // Room / Passcode scoping (persisted via URL hash so invite links preserve room)
+        function parseRoomFromHash() {
+            const hash = window.location.hash.replace(/^#/, '').trim();
+            if (hash.startsWith('room=')) {
+                const raw = decodeURIComponent(hash.slice(5)).replace(/[^a-zA-Z0-9-_]/g, '').toUpperCase();
+                return raw || 'COMMON-FOLIO';
+            }
+            return 'COMMON-FOLIO';
+        }
+
+        let activeRoomCode = parseRoomFromHash();
+        let unsubscribePosts = null;
+        let unsubscribeComments = null;
+        let unsubscribeEvents = null;
+
+        let allDispatches = [];
+        let marginaliaByPost = {};
+        let almanacEvents = [];
+        let keepsakeIds = new Set();
+        let expandedMarginalia = new Set();
+        let currentFilter = 'all'; // 'all' | 'ballots' | 'darkroom' | 'keepsakes'
+        let searchTerm = '';
+        let selectedMoodId = 'field-note';
+        let dispatchToExpunge = null;
+        let modalSelectedInk = INK_STAMPS[0].hex;
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        // ------------------------------------------------------------------
+        // 3. Web Audio API Mechanical Typewriter & Stamp Synthesizer
+        // ------------------------------------------------------------------
+        function playPressSound(type = 'key') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (type === 'key') {
+                    // Crisp mechanical typewriter click
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(680 + Math.random() * 140, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                } else if (type === 'stamp') {
+                    // Deep rubber-stamp thud
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                }
+            } catch (e) {
+                // Audio blocked or unsupported
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 4. DOM Elements
+        // ------------------------------------------------------------------
+        const connectionIndicator = document.getElementById('connection-indicator');
+        const connectionStatusText = document.getElementById('connection-status-text');
+        const activeRoomLabel = document.getElementById('active-room-label');
+        const formalDateDisplay = document.getElementById('formal-date-display');
+        const mastheadEntryCount = document.getElementById('masthead-entry-count');
+        const mastheadAuthorName = document.getElementById('masthead-author-name');
+        const mastheadInkSwatch = document.getElementById('masthead-ink-swatch');
+        const mastheadFolioId = document.getElementById('masthead-folio-id');
+
+        const frontPageBulletinSection = document.getElementById('front-page-bulletin-section');
+        const frontPageBulletinContent = document.getElementById('front-page-bulletin-content');
+
+        const modeTabDispatch = document.getElementById('mode-tab-dispatch');
+        const modeTabBallot = document.getElementById('mode-tab-ballot');
+        const dispatchForm = document.getElementById('dispatch-form');
+        const ballotForm = document.getElementById('ballot-form');
+
+        const dispatchHeadlineInput = document.getElementById('dispatch-headline-input');
+        const dispatchLocationInput = document.getElementById('dispatch-location-input');
+        const moodSealSelector = document.getElementById('mood-seal-selector');
+        const dispatchBodyInput = document.getElementById('dispatch-body-input');
+        const togglePlateDrawerBtn = document.getElementById('toggle-plate-drawer-btn');
+        const plateDrawer = document.getElementById('plate-drawer');
+        const dispatchImageInput = document.getElementById('dispatch-image-input');
+        const dispatchCaptionInput = document.getElementById('dispatch-caption-input');
+        const clearPlateBtn = document.getElementById('clear-plate-btn');
+        const platePreviewBox = document.getElementById('plate-preview-box');
+        const platePreviewImg = document.getElementById('plate-preview-img');
+        const pinOnPublishCheckbox = document.getElementById('pin-on-publish-checkbox');
+        const publishDispatchBtn = document.getElementById('publish-dispatch-btn');
+        const nextSlipNumber = document.getElementById('next-slip-number');
+
+        const ledgerSearchInput = document.getElementById('ledger-search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const countAllEl = document.getElementById('count-all');
+        const countBallotsEl = document.getElementById('count-ballots');
+        const countDarkroomEl = document.getElementById('count-darkroom');
+        const countKeepsakesEl = document.getElementById('count-keepsakes');
+
+        const almanacEventsList = document.getElementById('almanac-events-list');
+        const membersRollList = document.getElementById('members-roll-list');
+        const rollMemberCount = document.getElementById('roll-member-count');
+
+        const chronicleSectionTitle = document.getElementById('chronicle-section-title');
+        const chronicleFilterCaption = document.getElementById('chronicle-filter-caption');
+        const chronicleEntriesContainer = document.getElementById('chronicle-entries-container');
+
+        const registerModal = document.getElementById('register-modal');
+        const registerForm = document.getElementById('register-form');
+        const penNameInput = document.getElementById('pen-name-input');
+        const inkSwatchGrid = document.getElementById('ink-swatch-grid');
+
+        const roomModal = document.getElementById('room-modal');
+        const roomForm = document.getElementById('room-form');
+        const roomPasscodeInput = document.getElementById('room-passcode-input');
+
+        const almanacModal = document.getElementById('almanac-modal');
+        const almanacForm = document.getElementById('almanac-form');
+
+        const expungeModal = document.getElementById('expunge-modal');
+
+        // ------------------------------------------------------------------
+        // 5. Formatting & Utility Helpers
+        // ------------------------------------------------------------------
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function getMonogram(name) {
+            if (!name) return 'C';
+            const words = name.trim().split(/\s+/);
+            if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
+            return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+        }
+
+        function formatFormalBroadsheetDate(dateObj = new Date()) {
+            const weekday = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+            const month = dateObj.toLocaleDateString('en-US', { month: 'long' });
+            const day = dateObj.getDate();
+            const year = dateObj.getFullYear();
+
+            const ordinal = (n) => {
+                if (n > 3 && n < 21) return 'th';
+                switch (n % 10) {
+                    case 1: return 'st';
+                    case 2: return 'nd';
+                    case 3: return 'rd';
+                    default: return 'th';
+                }
+            };
+            return `${weekday}, the ${day}${ordinal(day)} of ${month}, ${year}`;
+        }
+
+        function formatPostmark(timestamp) {
+            if (!timestamp) return 'Just Inscribed';
+            const d = new Date(timestamp);
+            const datePart = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const timePart = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            return `${datePart} · ${timePart}`;
+        }
+
+        function formatCatalogNo(num) {
+            return String(num).padStart(3, '0');
+        }
+
+        function getMoodMeta(moodId) {
+            return MOOD_SEALS.find((m) => m.id === moodId) || MOOD_SEALS[0];
+        }
+
+        function showParchmentNotice(message, accent = 'emerald') {
+            const area = document.getElementById('parchment-toast-area');
+            const notice = document.createElement('div');
+            const borderClass = accent === 'vermilion'
+                ? 'border-ink-vermilion text-ink-vermilion'
+                : accent === 'marigold'
+                    ? 'border-ink-marigold text-ink-marigold'
+                    : 'border-ink-emerald text-ink-emerald';
+
+            notice.className = `pointer-events-auto bg-paper-linen border-2 ${borderClass} ink-box-shadow px-4 py-2.5 font-mono text-xs font-bold flex items-center gap-2.5 transition-opacity duration-300`;
+            notice.innerHTML = `<span>&#10022;</span><span>${escapeHTML(message)}</span>`;
+            area.appendChild(notice);
+
+            setTimeout(() => {
+                notice.classList.add('opacity-0');
+                setTimeout(() => notice.remove(), 320);
+            }, 3200);
+        }
+
+        function copyTextFallback(text, confirmationMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showParchmentNotice(confirmationMsg, 'cobalt');
+            } catch (err) {
+                showParchmentNotice('Unable to copy to clipboard.', 'vermilion');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function syncMastheadIdentity() {
+            mastheadAuthorName.textContent = memberProfile.name;
+            mastheadInkSwatch.style.backgroundColor = memberProfile.color;
+            activeRoomLabel.textContent = activeRoomCode;
+            renderMembersRoll();
+        }
+
+        formalDateDisplay.textContent = formatFormalBroadsheetDate();
+
+        // Render Mood Seal Selector Buttons in Dispatch Desk
+        function renderMoodSealSelector() {
+            moodSealSelector.innerHTML = MOOD_SEALS.map((seal) => {
+                const isSelected = seal.id === selectedMoodId;
+                return `
+                    <button
+                        type="button"
+                        data-mood-id="${seal.id}"
+                        class="px-2 py-1 font-mono text-[10px] uppercase tracking-wider font-bold border transition cursor-pointer ${
+                            isSelected
+                                ? `${seal.borderClass} bg-paper-base border-2 ink-box-shadow-sm`
+                                : 'border-paper-ruleDark text-ink-sepia bg-paper-base/60 hover:border-ink-espresso'
+                        }"
+                    >
+                        ${seal.label}
+                    </button>
+                `;
+            }).join('');
+        }
+        renderMoodSealSelector();
+
+        // ------------------------------------------------------------------
+        // 6. Firebase Authentication & Room-Scoped Subscriptions
+        // ------------------------------------------------------------------
+        function getRoomCollectionName(baseName) {
+            return activeRoomCode === 'COMMON-FOLIO'
+                ? baseName
+                : `${baseName}_${activeRoomCode}`;
+        }
+
+        async function initializeTelegraphAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error('Telegraph authentication error:', err);
+                connectionIndicator.className = 'inline-block w-2.5 h-2.5 bg-ink-vermilion';
+                connectionStatusText.textContent = 'Telegraph Offline';
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) return;
+            currentUser = user;
+
+            connectionIndicator.className = 'inline-block w-2.5 h-2.5 bg-ink-emerald';
+            connectionStatusText.textContent = 'Telegraph Active';
+            mastheadFolioId.textContent = user.uid;
+
+            const profileDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info');
+            try {
+                const snap = await getDoc(profileDocRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    memberProfile = {
+                        name: data.name || 'Correspondent',
+                        color: data.color || INK_STAMPS[0].hex
+                    };
+                    if (Array.isArray(data.keepsakes)) {
+                        keepsakeIds = new Set(data.keepsakes);
+                    }
+                } else {
+                    const folioNum = Math.floor(10 + Math.random() * 89);
+                    const randomInk = INK_STAMPS[Math.floor(Math.random() * INK_STAMPS.length)].hex;
+                    memberProfile = {
+                        name: `Correspondent No. ${folioNum}`,
+                        color: randomInk
+                    };
+                    await setDoc(profileDocRef, { ...memberProfile, keepsakes: [] });
+                }
+            } catch (err) {
+                console.warn('Using session register identity:', err);
+            }
+
+            syncMastheadIdentity();
+            subscribeToActiveLedgerRoom();
+        });
+
+        function subscribeToActiveLedgerRoom() {
+            if (!currentUser) return;
+
+            if (unsubscribePosts) unsubscribePosts();
+            if (unsubscribeComments) unsubscribeComments();
+            if (unsubscribeEvents) unsubscribeEvents();
+
+            activeRoomLabel.textContent = activeRoomCode;
+
+            // 1. Dispatches & Ballots Collection
+            const postsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'));
+            unsubscribePosts = onSnapshot(
+                postsCol,
+                (snapshot) => {
+                    const entries = [];
+                    snapshot.forEach((docSnap) => {
+                        entries.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    entries.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    entries.forEach((item, idx) => {
+                        item.catalogNumber = idx + 1;
+                    });
+                    entries.reverse();
+                    allDispatches = entries;
+
+                    updateIndexCounts();
+                    renderFrontPageBulletin();
+                    renderMembersRoll();
+                    renderChronicleStream();
+                },
+                (err) => {
+                    console.error('Error reading dispatches:', err);
+                    showParchmentNotice('Trouble reading dispatches from archive.', 'vermilion');
+                }
+            );
+
+            // 2. Marginalia Collection
+            const commentsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('comments'));
+            unsubscribeComments = onSnapshot(
+                commentsCol,
+                (snapshot) => {
+                    const grouped = {};
+                    snapshot.forEach((docSnap) => {
+                        const note = { id: docSnap.id, ...docSnap.data() };
+                        if (!grouped[note.postId]) grouped[note.postId] = [];
+                        grouped[note.postId].push(note);
+                    });
+
+                    Object.keys(grouped).forEach((pid) => {
+                        grouped[pid].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    });
+
+                    marginaliaByPost = grouped;
+                    renderChronicleStream();
+                },
+                (err) => console.error('Error reading marginalia:', err)
+            );
+
+            // 3. Shared Almanac Gatherings Collection
+            const eventsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('events'));
+            unsubscribeEvents = onSnapshot(
+                eventsCol,
+                (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    almanacEvents = items;
+                    renderAlmanacList();
+                },
+                (err) => console.error('Error reading almanac events:', err)
+            );
+        }
+
+        // ------------------------------------------------------------------
+        // 7. Ledger Actions (Dispatches, Ballots, Pins, Keepsakes, Almanac)
+        // ------------------------------------------------------------------
+        async function publishDispatch(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const headline = dispatchHeadlineInput.value.trim();
+            const location = dispatchLocationInput.value.trim();
+            const content = dispatchBodyInput.value.trim();
+            const imageUrl = dispatchImageInput.value.trim();
+            const caption = dispatchCaptionInput.value.trim();
+            const shouldPin = pinOnPublishCheckbox.checked;
+
+            if (!content && !imageUrl && !headline) return;
+
+            publishDispatchBtn.disabled = true;
+            try {
+                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'));
+                await addDoc(postsCol, {
+                    type: 'dispatch',
+                    authorId: currentUser.uid,
+                    authorName: memberProfile.name,
+                    authorColor: memberProfile.color,
+                    headline,
+                    location,
+                    moodId: selectedMoodId,
+                    content,
+                    imageUrl: imageUrl || '',
+                    caption: caption || '',
+                    pinned: shouldPin,
+                    likes: [],
+                    createdAt: Date.now()
+                });
+
+                playPressSound('stamp');
+                dispatchHeadlineInput.value = '';
+                dispatchLocationInput.value = '';
+                dispatchBodyInput.value = '';
+                dispatchImageInput.value = '';
+                dispatchCaptionInput.value = '';
+                pinOnPublishCheckbox.checked = false;
+                platePreviewBox.classList.add('hidden');
+                plateDrawer.classList.add('hidden');
+                clearPlateBtn.classList.add('hidden');
+                showParchmentNotice('Dispatch stamped and entered into the ledger!', 'emerald');
+            } catch (err) {
+                console.error('Publish error:', err);
+                showParchmentNotice('Failed to inscribe dispatch.', 'vermilion');
+            } finally {
+                validateDispatchDesk();
+            }
+        }
+
+        async function publishBallotSlip(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const question = document.getElementById('ballot-question-input').value.trim();
+            const rawOpts = [
+                document.getElementById('ballot-opt-1').value.trim(),
+                document.getElementById('ballot-opt-2').value.trim(),
+                document.getElementById('ballot-opt-3').value.trim(),
+                document.getElementById('ballot-opt-4').value.trim()
+            ].filter(Boolean);
+
+            if (!question || rawOpts.length < 2) {
+                showParchmentNotice('Please provide a question and at least 2 choices.', 'vermilion');
+                return;
+            }
+
+            const options = rawOpts.map((label, idx) => ({
+                id: `opt_${idx}_${Date.now()}`,
+                label,
+                voters: []
+            }));
+
+            try {
+                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'));
+                await addDoc(postsCol, {
+                    type: 'ballot',
+                    authorId: currentUser.uid,
+                    authorName: memberProfile.name,
+                    authorColor: memberProfile.color,
+                    headline: question,
+                    options,
+                    pinned: false,
+                    likes: [],
+                    createdAt: Date.now()
+                });
+
+                playPressSound('stamp');
+                ballotForm.reset();
+                switchComposerTab('dispatch');
+                showParchmentNotice('Official Ballot Slip issued to the ledger!', 'cobalt');
+            } catch (err) {
+                console.error('Ballot publish error:', err);
+                showParchmentNotice('Failed to issue ballot slip.', 'vermilion');
+            }
+        }
+
+        async function castBallotVote(postId, optionId) {
+            if (!currentUser) return;
+            const entry = allDispatches.find((d) => d.id === postId);
+            if (!entry || !Array.isArray(entry.options)) return;
+
+            const updatedOptions = entry.options.map((opt) => {
+                const filteredVoters = (opt.voters || []).filter((v) => v.uid !== currentUser.uid);
+                if (opt.id === optionId) {
+                    const alreadyVotedThis = (opt.voters || []).some((v) => v.uid === currentUser.uid);
+                    if (!alreadyVotedThis) {
+                        filteredVoters.push({ uid: currentUser.uid, name: memberProfile.name });
+                    }
+                }
+                return { ...opt, voters: filteredVoters };
+            });
+
+            try {
+                playPressSound('stamp');
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'), postId);
+                await updateDoc(postRef, { options: updatedOptions });
+            } catch (err) {
+                console.error('Vote error:', err);
+                showParchmentNotice('Could not record ballot vote.', 'vermilion');
+            }
+        }
+
+        async function togglePinDispatch(postId, makePinned) {
+            if (!currentUser) return;
+            try {
+                playPressSound('stamp');
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'), postId);
+                await updateDoc(postRef, { pinned: makePinned });
+                showParchmentNotice(makePinned ? 'Pinned to Front Page Bulletin!' : 'Removed from Front Page.', 'marigold');
+            } catch (err) {
+                console.error('Pin error:', err);
+            }
+        }
+
+        async function toggleKeepsake(postId) {
+            if (!currentUser) return;
+            const isSaved = keepsakeIds.has(postId);
+            if (isSaved) {
+                keepsakeIds.delete(postId);
+            } else {
+                keepsakeIds.add(postId);
+            }
+            playPressSound('stamp');
+            updateIndexCounts();
+            renderChronicleStream();
+
+            try {
+                const profileDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+                await setDoc(profileDocRef, {
+                    ...memberProfile,
+                    keepsakes: Array.from(keepsakeIds)
+                }, { merge: true });
+                showParchmentNotice(isSaved ? 'Removed from Keepsake Drawer.' : 'Saved to your Keepsake Drawer!', 'marigold');
+            } catch (err) {
+                console.error('Keepsake save error:', err);
+            }
+        }
+
+        async function toggleEndorsement(postId) {
+            if (!currentUser) return;
+            const entry = allDispatches.find((d) => d.id === postId);
+            if (!entry) return;
+
+            const postRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'), postId);
+            const hasEndorsed = Array.isArray(entry.likes) && entry.likes.includes(currentUser.uid);
+
+            try {
+                playPressSound('stamp');
+                await updateDoc(postRef, {
+                    likes: hasEndorsed ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+                });
+            } catch (err) {
+                console.error('Endorsement error:', err);
+            }
+        }
+
+        async function appendMarginalia(postId, noteText) {
+            if (!currentUser || !noteText.trim()) return;
+            try {
+                playPressSound('stamp');
+                const commentsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('comments'));
+                await addDoc(commentsCol, {
+                    postId,
+                    authorId: currentUser.uid,
+                    authorName: memberProfile.name,
+                    authorColor: memberProfile.color,
+                    text: noteText.trim(),
+                    createdAt: Date.now()
+                });
+                expandedMarginalia.add(postId);
+            } catch (err) {
+                console.error('Marginalia error:', err);
+            }
+        }
+
+        async function expungeDispatch() {
+            if (!currentUser || !dispatchToExpunge) return;
+            const targetId = dispatchToExpunge;
+            closeExpungeModal();
+
+            try {
+                const postRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('posts'), targetId);
+                await deleteDoc(postRef);
+                showParchmentNotice('Entry expunged from the folio.', 'vermilion');
+            } catch (err) {
+                console.error('Expunge error:', err);
+            }
+        }
+
+        async function addAlmanacEvent(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const title = document.getElementById('event-title-input').value.trim();
+            const dateStr = document.getElementById('event-date-input').value.trim();
+            const venue = document.getElementById('event-venue-input').value.trim();
+            if (!title || !dateStr) return;
+
+            try {
+                playPressSound('stamp');
+                const eventsCol = collection(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('events'));
+                await addDoc(eventsCol, {
+                    title,
+                    dateStr,
+                    venue,
+                    authorId: currentUser.uid,
+                    authorName: memberProfile.name,
+                    rsvps: [{ uid: currentUser.uid, name: memberProfile.name, status: 'attending' }],
+                    createdAt: Date.now()
+                });
+                almanacForm.reset();
+                closeAlmanacModal();
+                showParchmentNotice('Gathering inscribed in the Shared Almanac!', 'emerald');
+            } catch (err) {
+                console.error('Almanac event error:', err);
+            }
+        }
+
+        async function rsvpAlmanacEvent(eventId, status) {
+            if (!currentUser) return;
+            const ev = almanacEvents.find((item) => item.id === eventId);
+            if (!ev) return;
+
+            const filtered = (ev.rsvps || []).filter((r) => r.uid !== currentUser.uid);
+            filtered.push({ uid: currentUser.uid, name: memberProfile.name, status });
+
+            try {
+                playPressSound('stamp');
+                const evRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('events'), eventId);
+                await updateDoc(evRef, { rsvps: filtered });
+            } catch (err) {
+                console.error('RSVP error:', err);
+            }
+        }
+
+        async function deleteAlmanacEvent(eventId) {
+            if (!currentUser) return;
+            try {
+                const evRef = doc(db, 'artifacts', appId, 'public', 'data', getRoomCollectionName('events'), eventId);
+                await deleteDoc(evRef);
+                showParchmentNotice('Gathering removed from Almanac.', 'vermilion');
+            } catch (err) {
+                console.error('Delete event error:', err);
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 8. Rendering: Counts, Front Page Bulletin, Almanac, Roll & Stream
+        // ------------------------------------------------------------------
+        function updateIndexCounts() {
+            const total = allDispatches.length;
+            const ballotsCount = allDispatches.filter((d) => d.type === 'ballot').length;
+            const darkroomCount = allDispatches.filter((d) => Boolean(d.imageUrl && d.imageUrl.trim())).length;
+            const savedCount = allDispatches.filter((d) => keepsakeIds.has(d.id)).length;
+
+            countAllEl.textContent = `[${total}]`;
+            countBallotsEl.textContent = `[${ballotsCount}]`;
+            countDarkroomEl.textContent = `[${darkroomCount}]`;
+            countKeepsakesEl.textContent = `[${savedCount}]`;
+
+            mastheadEntryCount.textContent = `Vol. I · ${total} ${total === 1 ? 'Dispatch' : 'Dispatches'}`;
+            nextSlipNumber.textContent = formatCatalogNo(total + 1);
+        }
+
+        function renderFrontPageBulletin() {
+            const pinnedEntry = allDispatches.find((d) => d.pinned === true);
+            if (!pinnedEntry) {
+                frontPageBulletinSection.classList.add('hidden');
+                return;
+            }
+
+            frontPageBulletinSection.classList.remove('hidden');
+            const unpinBtn = document.getElementById('unpin-bulletin-btn');
+            unpinBtn.onclick = () => togglePinDispatch(pinnedEntry.id, false);
+
+            frontPageBulletinContent.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-sepia">
+                            <span class="font-bold text-ink-vermilion">No. ${formatCatalogNo(pinnedEntry.catalogNumber || 1)}</span>
+                            <span>&middot; Posted by <strong class="text-ink-espresso">${escapeHTML(pinnedEntry.authorName)}</strong></span>
+                            ${pinnedEntry.location ? `<span class="text-ink-cobalt">&middot; &#9993; ${escapeHTML(pinnedEntry.location)}</span>` : ''}
+                        </div>
+                        ${pinnedEntry.headline ? `<h3 class="font-masthead font-extrabold text-xl text-ink-espresso">${escapeHTML(pinnedEntry.headline)}</h3>` : ''}
+                        ${pinnedEntry.content ? `<p class="font-body text-sm text-ink-espresso leading-relaxed">${escapeHTML(pinnedEntry.content)}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAlmanacList() {
+            if (almanacEvents.length === 0) {
+                almanacEventsList.innerHTML = `<p class="font-body italic text-xs text-ink-faded">No gatherings scheduled on the almanac yet.</p>`;
+                return;
+            }
+
+            almanacEventsList.innerHTML = almanacEvents.map((ev) => {
+                const rsvps = Array.isArray(ev.rsvps) ? ev.rsvps : [];
+                const myRsvp = currentUser ? rsvps.find((r) => r.uid === currentUser.uid)?.status : null;
+                const attendingList = rsvps.filter((r) => r.status === 'attending');
+                const isOwner = currentUser && ev.authorId === currentUser.uid;
+
+                return `
+                    <div class="p-3 bg-paper-base border border-paper-ruleDark space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-emerald">
+                                    &#128197; ${escapeHTML(ev.dateStr)} ${ev.venue ? `&middot; ${escapeHTML(ev.venue)}` : ''}
+                                </p>
+                                <h4 class="font-masthead font-bold text-sm text-ink-espresso leading-snug mt-0.5">
+                                    ${escapeHTML(ev.title)}
+                                </h4>
+                            </div>
+                            ${isOwner ? `
+                                <button type="button" data-delete-event="${ev.id}" title="Remove event" class="font-mono text-xs text-ink-faded hover:text-ink-vermilion cursor-pointer">&times;</button>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase">
+                            <button type="button" data-rsvp-event="${ev.id}" data-rsvp-status="attending"
+                                class="px-2 py-0.5 border cursor-pointer transition ${myRsvp === 'attending' ? 'bg-ink-emerald text-paper-base border-ink-emerald font-bold' : 'border-paper-ruleDark text-ink-sepia hover:border-ink-emerald'}">
+                                &#10003; Attending (${attendingList.length})
+                            </button>
+                            <button type="button" data-rsvp-event="${ev.id}" data-rsvp-status="maybe"
+                                class="px-2 py-0.5 border cursor-pointer transition ${myRsvp === 'maybe' ? 'bg-ink-marigold text-paper-base border-ink-marigold font-bold' : 'border-paper-ruleDark text-ink-sepia hover:border-ink-marigold'}">
+                                ? Maybe
+                            </button>
+                            <button type="button" data-rsvp-event="${ev.id}" data-rsvp-status="regrets"
+                                class="px-2 py-0.5 border cursor-pointer transition ${myRsvp === 'regrets' ? 'bg-ink-vermilion text-paper-base border-ink-vermilion font-bold' : 'border-paper-ruleDark text-ink-sepia hover:border-ink-vermilion'}">
+                                &times; Regrets
+                            </button>
+                        </div>
+
+                        ${attendingList.length > 0 ? `
+                            <p class="font-mono text-[10px] text-ink-sepia">
+                                Attending: <span class="text-ink-espresso font-bold">${attendingList.map((a) => escapeHTML(a.name)).join(', ')}</span>
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMembersRoll() {
+            const membersMap = new Map();
+            if (currentUser) {
+                membersMap.set(currentUser.uid, {
+                    name: memberProfile.name,
+                    color: memberProfile.color,
+                    isSelf: true
+                });
+            }
+
+            allDispatches.forEach((d) => {
+                if (d.authorId && !membersMap.has(d.authorId)) {
+                    membersMap.set(d.authorId, {
+                        name: d.authorName || 'Correspondent',
+                        color: d.authorColor || '#C0392B',
+                        isSelf: false
+                    });
+                }
+            });
+
+            rollMemberCount.textContent = `${membersMap.size} Registered`;
+            membersRollList.innerHTML = Array.from(membersMap.values())
+                .map((m) => `
+                    <li class="py-1.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-5 h-5 inline-flex items-center justify-center font-mono font-bold text-[10px] text-paper-base shrink-0" style="background-color: ${escapeHTML(m.color)}">
+                                ${getMonogram(m.name)}
+                            </span>
+                            <span class="truncate text-ink-espresso ${m.isSelf ? 'font-bold' : ''}">${escapeHTML(m.name)}</span>
+                        </div>
+                        <span class="font-mono text-[10px] uppercase tracking-wider font-bold shrink-0" style="color: ${escapeHTML(m.color)}">
+                            ${m.isSelf ? 'You' : 'Member'}
+                        </span>
+                    </li>
+                `).join('');
+        }
+
+        function setEditionFilter(filterKey) {
+            currentFilter = filterKey;
+
+            const meta = {
+                all: { title: 'The Chronicle Stream', caption: 'Complete Chromolithograph Folio', border: 'border-ink-vermilion' },
+                ballots: { title: 'Official Group Ballots', caption: 'Active & Archived Voting Slips', border: 'border-ink-cobalt' },
+                darkroom: { title: 'The Darkroom Roll', caption: 'Hand-Tinted Polaroid Contact Sheet', border: 'border-ink-emerald' },
+                keepsakes: { title: 'My Keepsake Drawer', caption: 'Personally Bookmarked Dispatches', border: 'border-ink-marigold' }
+            };
+
+            chronicleSectionTitle.textContent = meta[filterKey].title;
+            chronicleFilterCaption.textContent = meta[filterKey].caption;
+
+            document.querySelectorAll('.edition-filter-btn').forEach((btn) => {
+                const key = btn.dataset.editionFilter;
+                const active = key === filterKey;
+                btn.className = active
+                    ? `edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left font-bold bg-paper-linen border-l-4 ${meta[key].border} text-ink-espresso cursor-pointer`
+                    : 'edition-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 text-left text-ink-sepia hover:text-ink-espresso hover:bg-paper-linen/60 border-l-4 border-transparent cursor-pointer';
+            });
+
+            renderChronicleStream();
+        }
+
+        function renderChronicleStream() {
+            const preservedDrafts = {};
+            const activePostId = document.activeElement?.dataset?.marginaliaInputFor || null;
+            document.querySelectorAll('[data-marginalia-input-for]').forEach((el) => {
+                if (el.value) preservedDrafts[el.dataset.marginaliaInputFor] = el.value;
+            });
+
+            let visibleDispatches = allDispatches;
+
+            if (currentFilter === 'ballots') {
+                visibleDispatches = visibleDispatches.filter((d) => d.type === 'ballot');
+            } else if (currentFilter === 'darkroom') {
+                visibleDispatches = visibleDispatches.filter((d) => Boolean(d.imageUrl && d.imageUrl.trim()));
+            } else if (currentFilter === 'keepsakes') {
+                visibleDispatches = visibleDispatches.filter((d) => keepsakeIds.has(d.id));
+            }
+
+            const q = searchTerm.trim().toLowerCase();
+            if (q) {
+                visibleDispatches = visibleDispatches.filter((d) =>
+                    (d.headline || '').toLowerCase().includes(q) ||
+                    (d.content || '').toLowerCase().includes(q) ||
+                    (d.location || '').toLowerCase().includes(q) ||
+                    (d.authorName || '').toLowerCase().includes(q)
+                );
+            }
+
+            if (visibleDispatches.length === 0) {
+                chronicleEntriesContainer.innerHTML = `
+                    <div class="border-2 border-dashed border-paper-ruleDark bg-paper-linen/45 p-10 text-center space-y-2.5">
+                        <p class="font-masthead text-2xl text-ink-vermilion">&#10087;</p>
+                        <h3 class="font-masthead font-bold text-xl text-ink-espresso">This Folio Page Awaits Your Ink</h3>
+                        <p class="font-body italic text-sm text-ink-sepia max-w-md mx-auto">
+                            No entries match the active drawer or search query. Use the Press &amp; Ballot Desk to stamp a new entry!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            // SPECIAL VIEW: DARKROOM ROLL (POLAROID CONTACT SHEET GALLERY)
+            if (currentFilter === 'darkroom') {
+                chronicleEntriesContainer.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        ${visibleDispatches.map((entry, idx) => {
+                            const tiltClass = idx % 2 === 0 ? '-rotate-1' : 'rotate-1';
+                            return `
+                                <figure class="polaroid-card p-3 pb-4 ${tiltClass}">
+                                    <div class="vintage-plate border border-paper-ruleDark overflow-hidden bg-paper-base">
+                                        <img
+                                            src="${escapeHTML(entry.imageUrl)}"
+                                            alt="Darkroom print"
+                                            onerror="this.onerror=null; this.src='https://placehold.co/600x450/F3E8D2/5E4B3C?text=Plate+Unavailable';"
+                                            class="w-full h-56 object-cover"
+                                        >
+                                    </div>
+                                    <figcaption class="mt-3 text-center space-y-1">
+                                        <p class="font-script text-2xl text-ink-espresso leading-tight">
+                                            ${escapeHTML(entry.caption || entry.headline || `Plate No. ${formatCatalogNo(entry.catalogNumber || 1)}`)}
+                                        </p>
+                                        <p class="font-mono text-[10px] uppercase tracking-widest text-ink-cobalt font-bold">
+                                            By ${escapeHTML(entry.authorName)} ${entry.location ? `· ${escapeHTML(entry.location)}` : ''}
+                                        </p>
+                                    </figcaption>
+                                </figure>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            // STANDARD BROADSHEET STREAM (DISPATCHES & BALLOT SLIPS)
+            chronicleEntriesContainer.innerHTML = visibleDispatches.map((entry, index) => {
+                const endorsements = Array.isArray(entry.likes) ? entry.likes : [];
+                const isEndorsedByMe = currentUser && endorsements.includes(currentUser.uid);
+                const isAuthor = currentUser && entry.authorId === currentUser.uid;
+                const isSavedKeepsake = keepsakeIds.has(entry.id);
+                const notes = marginaliaByPost[entry.id] || [];
+                const isMarginaliaOpen = expandedMarginalia.has(entry.id) || notes.length > 0;
+                const inkColor = entry.authorColor || '#C0392B';
+                const draftVal = preservedDrafts[entry.id] || '';
+                const moodMeta = getMoodMeta(entry.moodId);
+
+                // BALLOT SLIP RENDERING
+                let ballotMarkup = '';
+                if (entry.type === 'ballot' && Array.isArray(entry.options)) {
+                    const totalVotes = entry.options.reduce((sum, o) => sum + (o.voters ? o.voters.length : 0), 0);
+                    const barColors = ['bg-ink-vermilion', 'bg-ink-cobalt', 'bg-ink-emerald', 'bg-ink-marigold'];
+
+                    ballotMarkup = `
+                        <div class="my-3 p-4 bg-paper-linen border-2 border-ink-cobalt space-y-3">
+                            <div class="flex items-center justify-between border-b border-paper-rule pb-1.5 font-mono text-[11px] uppercase tracking-wider">
+                                <span class="font-bold text-ink-cobalt">&#9745; Official Group Ballot Slip</span>
+                                <span class="text-ink-sepia font-bold">${totalVotes} ${totalVotes === 1 ? 'Vote' : 'Votes'} Cast</span>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                ${entry.options.map((opt, optIdx) => {
+                                    const voters = Array.isArray(opt.voters) ? opt.voters : [];
+                                    const votedByMe = currentUser && voters.some((v) => v.uid === currentUser.uid);
+                                    const pct = totalVotes > 0 ? Math.round((voters.length / totalVotes) * 100) : 0;
+                                    const barColor = barColors[optIdx % barColors.length];
+
+                                    return `
+                                        <button
+                                            type="button"
+                                            data-vote-post="${entry.id}"
+                                            data-vote-opt="${opt.id}"
+                                            class="w-full text-left p-2.5 border transition cursor-pointer ${
+                                                votedByMe
+                                                    ? 'border-2 border-ink-espresso bg-paper-base ink-box-shadow-sm'
+                                                    : 'border-paper-ruleDark bg-paper-base/70 hover:border-ink-cobalt'
+                                            }"
+                                        >
+                                            <div class="flex items-center justify-between gap-2 font-mono text-xs mb-1.5">
+                                                <span class="font-bold text-ink-espresso">
+                                                    ${votedByMe ? '&#9745;' : '&#9744;'} ${escapeHTML(opt.label)}
+                                                </span>
+                                                <span class="font-bold text-ink-cobalt shrink-0">${voters.length} (${pct}%)</span>
+                                            </div>
+                                            <div class="w-full h-2 bg-paper-deep overflow-hidden">
+                                                <div class="h-full ${barColor} transition-all duration-300" style="width: ${pct}%"></div>
+                                            </div>
+                                            ${voters.length > 0 ? `
+                                                <p class="font-mono text-[10px] text-ink-sepia mt-1">
+                                                    Stamped by: ${voters.map((v) => escapeHTML(v.name)).join(', ')}
+                                                </p>
+                                            ` : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const useDropCap = entry.type !== 'ballot' && entry.content && entry.content.length >= 90;
+
+                const notesMarkup = notes.map((n) => `
+                    <div class="pl-3.5 border-l-2 border-paper-ruleDark py-1">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[11px]">
+                            <span class="font-bold" style="color: ${escapeHTML(n.authorColor || '#C0392B')}">
+                                &mdash; ${escapeHTML(n.authorName)}
+                            </span>
+                            <span class="text-ink-faded">${formatPostmark(n.createdAt)}</span>
+                        </div>
+                        <p class="font-body text-sm text-ink-espresso mt-0.5 leading-relaxed break-words">
+                            ${escapeHTML(n.text)}
+                        </p>
+                    </div>
+                `).join('');
+
+                return `
+                    <article class="pb-7 ${index < visibleDispatches.length - 1 ? 'border-b-4 border-double border-paper-ruleDark' : ''}">
+                        <!-- Top Catalog Number, Mood Stamp, Location Postmark & Author -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-sepia mb-2.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="postage-badge text-ink-vermilion">
+                                    No. ${formatCatalogNo(entry.catalogNumber || 1)}
+                                </span>
+                                ${entry.type === 'ballot' ? `
+                                    <span class="rubber-seal border-ink-cobalt text-ink-cobalt">Ballot Slip</span>
+                                ` : `
+                                    <span class="rubber-seal ${moodMeta.borderClass}">${moodMeta.label}</span>
+                                `}
+                                <span>${formatPostmark(entry.createdAt)}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 font-bold text-ink-espresso">
+                                    <span class="w-4 h-4 inline-flex items-center justify-center text-[9px] text-paper-base" style="background-color: ${escapeHTML(inkColor)}">
+                                        ${getMonogram(entry.authorName)}
+                                    </span>
+                                    <span>${escapeHTML(entry.authorName)}</span>
+                                </span>
+
+                                <button
+                                    type="button"
+                                    data-pin-id="${entry.id}"
+                                    data-pin-state="${entry.pinned ? 'false' : 'true'}"
+                                    title="${entry.pinned ? 'Unpin from Front Page' : 'Pin to Front Page Bulletin'}"
+                                    class="no-print text-ink-marigold hover:underline cursor-pointer font-bold"
+                                >
+                                    ${entry.pinned ? '&#9733; Pinned' : '&#9734; Pin'}
+                                </button>
+
+                                ${isAuthor ? `
+                                    <button
+                                        type="button"
+                                        data-expunge-id="${entry.id}"
+                                        title="Expunge entry"
+                                        class="no-print text-ink-faded hover:text-ink-vermilion underline decoration-dotted cursor-pointer"
+                                    >
+                                        Expunge
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Optional Location Postmark Strip -->
+                        ${entry.location ? `
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink-cobalt font-bold mb-1.5">
+                                &#9993; Dispatched from ${escapeHTML(entry.location)}
+                            </p>
+                        ` : ''}
+
+                        <!-- Headline -->
+                        ${entry.headline ? `
+                            <h3 class="font-masthead font-extrabold text-xl sm:text-2xl text-ink-espresso leading-snug mb-2">
+                                ${escapeHTML(entry.headline)}
+                            </h3>
+                        ` : ''}
+
+                        <!-- Ballot Slip OR Chronicle Copy -->
+                        ${ballotMarkup}
+
+                        ${entry.content ? `
+                            <div class="font-body text-[15px] sm:text-base text-ink-espresso leading-[1.75] whitespace-pre-line break-words ${useDropCap ? 'editorial-dropcap' : ''}">
+                                ${escapeHTML(entry.content)}
+                            </div>
+                        ` : ''}
+
+                        <!-- Optional Framed Photograph Plate -->
+                        ${entry.imageUrl ? `
+                            <figure class="my-4 p-3 bg-paper-linen border-2 border-paper-ruleDark vintage-plate ink-box-shadow-sm">
+                                <img
+                                    src="${escapeHTML(entry.imageUrl)}"
+                                    alt="Illustrated ledger plate"
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/800x440/F3E8D2/5E4B3C?text=Plate+Unavailable';"
+                                    class="w-full max-h-[460px] object-cover border border-paper-rule"
+                                >
+                                <figcaption class="mt-2 text-center">
+                                    ${entry.caption ? `<p class="font-script text-xl text-ink-espresso">${escapeHTML(entry.caption)}</p>` : ''}
+                                    <p class="font-mono text-[10px] uppercase tracking-widest text-ink-emerald font-bold">
+                                        Plate No. ${formatCatalogNo(entry.catalogNumber || 1)} &mdash; Contributed by ${escapeHTML(entry.authorName)}
+                                    </p>
+                                </figcaption>
+                            </figure>
+                        ` : ''}
+
+                        <!-- Action Bar: Endorse Stamp, Save to Keepsakes, Marginalia -->
+                        <div class="mt-4 pt-2.5 border-t border-dotted border-paper-ruleDark flex flex-wrap items-center justify-between gap-2.5 no-print">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    data-endorse-id="${entry.id}"
+                                    class="px-3 py-1 font-mono text-xs uppercase tracking-widest border transition cursor-pointer ${
+                                        isEndorsedByMe
+                                            ? 'border-2 border-ink-vermilion text-ink-vermilion bg-paper-linen font-bold stamp-endorsed'
+                                            : 'border-paper-ruleDark text-ink-sepia hover:border-ink-vermilion hover:text-ink-vermilion bg-paper-base'
+                                    }"
+                                >
+                                    ${isEndorsedByMe ? '&#10003; Endorsed' : '&#9758; Endorse'} &middot; ${endorsements.length}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-keepsake-id="${entry.id}"
+                                    class="px-2.5 py-1 font-mono text-xs uppercase tracking-wider border transition cursor-pointer ${
+                                        isSavedKeepsake
+                                            ? 'border-ink-marigold bg-ink-marigold text-paper-base font-bold'
+                                            : 'border-paper-ruleDark text-ink-sepia hover:border-ink-marigold hover:text-ink-marigold bg-paper-base'
+                                    }"
+                                >
+                                    ${isSavedKeepsake ? '&#9733; Kept' : '&#9734; Keepsake'}
+                                </button>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-toggle-marginalia="${entry.id}"
+                                class="font-mono text-xs font-bold text-ink-cobalt hover:text-ink-vermilion underline decoration-dotted underline-offset-4 cursor-pointer"
+                            >
+                                Marginalia (${notes.length}) ${isMarginaliaOpen ? '&minus;' : '+'}
+                            </button>
+                        </div>
+
+                        <!-- Marginalia & Companion Replies -->
+                        <div class="${isMarginaliaOpen ? 'block' : 'hidden'} mt-3.5 ml-3 sm:ml-6 pl-4 border-l-4 border-ink-cobalt/50 bg-paper-linen/55 p-3.5 space-y-3">
+                            <p class="font-mono text-[10px] uppercase tracking-[0.2em] font-bold text-ink-cobalt">
+                                Marginalia &amp; Companion Notes
+                            </p>
+
+                            ${notes.length > 0 ? `<div class="space-y-2.5">${notesMarkup}</div>` : `
+                                <p class="font-body italic text-xs text-ink-faded">No margin notes appended yet.</p>
+                            `}
+
+                            <form data-marginalia-form="${entry.id}" class="pt-1 flex items-center gap-2 no-print">
+                                <input
+                                    type="text"
+                                    data-marginalia-input-for="${entry.id}"
+                                    value="${escapeHTML(draftVal)}"
+                                    placeholder="Inscribe a note in the margin…"
+                                    class="flex-1 bg-paper-base border border-paper-ruleDark focus:border-ink-cobalt focus:outline-none px-2.5 py-1.5 font-body text-xs sm:text-sm text-ink-espresso placeholder:italic placeholder:text-ink-faded"
+                                >
+                                <button
+                                    type="submit"
+                                    class="px-3 py-1.5 bg-ink-cobalt hover:opacity-90 text-paper-base font-mono text-[11px] uppercase tracking-wider font-bold cursor-pointer transition shrink-0"
+                                >
+                                    Append
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (activePostId) {
+                const activeInput = document.querySelector(`[data-marginalia-input-for="${activePostId}"]`);
+                if (activeInput) {
+                    activeInput.focus();
+                    const pos = activeInput.value.length;
+                    activeInput.setSelectionRange(pos, pos);
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------
+        // 9. Event Listeners & Interactive Controls
+        // ------------------------------------------------------------------
+        function switchComposerTab(mode) {
+            if (mode === 'ballot') {
+                modeTabBallot.className = 'py-2.5 px-3 bg-paper-linen text-ink-cobalt border-b-2 border-ink-cobalt flex items-center justify-center gap-1.5 cursor-pointer';
+                modeTabDispatch.className = 'py-2.5 px-3 bg-paper-deep/60 text-ink-sepia hover:text-ink-vermilion flex items-center justify-center gap-1.5 cursor-pointer';
+                dispatchForm.classList.add('hidden');
+                ballotForm.classList.remove('hidden');
+            } else {
+                modeTabDispatch.className = 'py-2.5 px-3 bg-paper-linen text-ink-vermilion border-b-2 border-ink-vermilion flex items-center justify-center gap-1.5 cursor-pointer';
+                modeTabBallot.className = 'py-2.5 px-3 bg-paper-deep/60 text-ink-sepia hover:text-ink-cobalt flex items-center justify-center gap-1.5 cursor-pointer';
+                ballotForm.classList.add('hidden');
+                dispatchForm.classList.remove('hidden');
+            }
+        }
+
+        modeTabDispatch.addEventListener('click', () => switchComposerTab('dispatch'));
+        modeTabBallot.addEventListener('click', () => switchComposerTab('ballot'));
+
+        moodSealSelector.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-mood-id]');
+            if (btn) {
+                selectedMoodId = btn.dataset.moodId;
+                playPressSound('key');
+                renderMoodSealSelector();
+            }
+        });
+
+        function validateDispatchDesk() {
+            const hasHeadline = dispatchHeadlineInput.value.trim().length > 0;
+            const hasBody = dispatchBodyInput.value.trim().length > 0;
+            const hasPlate = dispatchImageInput.value.trim().length > 0;
+            publishDispatchBtn.disabled = !(hasHeadline || hasBody || hasPlate);
+        }
+
+        [dispatchHeadlineInput, dispatchLocationInput, dispatchBodyInput, dispatchCaptionInput].forEach((inp) => {
+            inp.addEventListener('keydown', () => playPressSound('key'));
+            inp.addEventListener('input', validateDispatchDesk);
+        });
+
+        dispatchForm.addEventListener('submit', publishDispatch);
+        ballotForm.addEventListener('submit', publishBallotSlip);
+
+        togglePlateDrawerBtn.addEventListener('click', () => {
+            plateDrawer.classList.toggle('hidden');
+            if (!plateDrawer.classList.contains('hidden')) dispatchImageInput.focus();
+        });
+
+        dispatchImageInput.addEventListener('input', () => {
+            const url = dispatchImageInput.value.trim();
+            validateDispatchDesk();
+            if (url) {
+                clearPlateBtn.classList.remove('hidden');
+                platePreviewImg.src = url;
+                platePreviewBox.classList.remove('hidden');
+                platePreviewImg.onerror = () => platePreviewBox.classList.add('hidden');
+            } else {
+                clearPlateBtn.classList.add('hidden');
+                platePreviewBox.classList.add('hidden');
+            }
+        });
+
+        clearPlateBtn.addEventListener('click', () => {
+            dispatchImageInput.value = '';
+            dispatchCaptionInput.value = '';
+            clearPlateBtn.classList.add('hidden');
+            platePreviewBox.classList.add('hidden');
+            validateDispatchDesk();
+        });
+
+        // Search & Filter Listeners
+        ledgerSearchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', searchTerm.length === 0);
+            renderChronicleStream();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchTerm = '';
+            ledgerSearchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderChronicleStream();
+        });
+
+        document.querySelectorAll('.edition-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => setEditionFilter(btn.dataset.editionFilter));
+        });
+
+        // Chronicle Stream Event Delegation
+        chronicleEntriesContainer.addEventListener('click', (e) => {
+            const voteBtn = e.target.closest('[data-vote-post]');
+            if (voteBtn) {
+                castBallotVote(voteBtn.dataset.votePost, voteBtn.dataset.voteOpt);
+                return;
+            }
+
+            const endorseBtn = e.target.closest('[data-endorse-id]');
+            if (endorseBtn) {
+                toggleEndorsement(endorseBtn.dataset.endorseId);
+                return;
+            }
+
+            const keepsakeBtn = e.target.closest('[data-keepsake-id]');
+            if (keepsakeBtn) {
+                toggleKeepsake(keepsakeBtn.dataset.keepsakeId);
+                return;
+            }
+
+            const pinBtn = e.target.closest('[data-pin-id]');
+            if (pinBtn) {
+                togglePinDispatch(pinBtn.dataset.pinId, pinBtn.dataset.pinState === 'true');
+                return;
+            }
+
+            const toggleMargBtn = e.target.closest('[data-toggle-marginalia]');
+            if (toggleMargBtn) {
+                const pid = toggleMargBtn.dataset.toggleMarginalia;
+                if (expandedMarginalia.has(pid)) expandedMarginalia.delete(pid);
+                else expandedMarginalia.add(pid);
+                renderChronicleStream();
+                return;
+            }
+
+            const expungeBtn = e.target.closest('[data-expunge-id]');
+            if (expungeBtn) {
+                dispatchToExpunge = expungeBtn.dataset.expungeId;
+                expungeModal.classList.remove('hidden');
+                expungeModal.classList.add('flex');
+            }
+        });
+
+        chronicleEntriesContainer.addEventListener('submit', (e) => {
+            const margForm = e.target.closest('[data-marginalia-form]');
+            if (margForm) {
+                e.preventDefault();
+                const pid = margForm.dataset.marginaliaForm;
+                const inputEl = margForm.querySelector(`[data-marginalia-input-for="${pid}"]`);
+                if (inputEl && inputEl.value.trim()) {
+                    const note = inputEl.value;
+                    inputEl.value = '';
+                    appendMarginalia(pid, note);
+                }
+            }
+        });
+
+        // Almanac Event Delegation
+        almanacEventsList.addEventListener('click', (e) => {
+            const rsvpBtn = e.target.closest('[data-rsvp-event]');
+            if (rsvpBtn) {
+                rsvpAlmanacEvent(rsvpBtn.dataset.rsvpEvent, rsvpBtn.dataset.rsvpStatus);
+                return;
+            }
+            const delBtn = e.target.closest('[data-delete-event]');
+            if (delBtn) {
+                deleteAlmanacEvent(delBtn.dataset.deleteEvent);
+            }
+        });
+
+        // Candlelight Night Mode Toggle
+        const toggleThemeBtn = document.getElementById('toggle-theme-btn');
+        toggleThemeBtn.addEventListener('click', () => {
+            const isNight = document.body.classList.toggle('candlelight-mode');
+            toggleThemeBtn.innerHTML = isNight ? '&#9728; Day Print' : '&#9789; Candlelight';
+            playPressSound('stamp');
+        });
+
+        // Press Sounds Toggle
+        const toggleSoundBtn = document.getElementById('toggle-sound-btn');
+        toggleSoundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            toggleSoundBtn.innerHTML = soundEnabled ? '&#9835; Press Sounds: On' : '&#9835; Press Sounds: Off';
+            if (soundEnabled) playPressSound('stamp');
+        });
+
+        // Print Edition Button
+        document.getElementById('print-edition-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Register Modal Controls
+        function renderInkSwatches() {
+            inkSwatchGrid.innerHTML = INK_STAMPS.map((ink) => {
+                const selected = ink.hex.toLowerCase() === modalSelectedInk.toLowerCase();
+                return `
+                    <button
+                        type="button"
+                        data-ink-hex="${ink.hex}"
+                        class="flex items-center gap-2.5 px-3 py-2 border text-left font-mono text-xs cursor-pointer transition ${
+                            selected
+                                ? 'border-2 border-ink-espresso bg-paper-linen font-bold text-ink-espresso'
+                                : 'border-paper-ruleDark bg-paper-base text-ink-sepia hover:border-ink-espresso'
+                        }"
+                    >
+                        <span class="w-4 h-4 inline-block shrink-0" style="background-color: ${ink.hex}"></span>
+                        <span class="truncate">${ink.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openRegisterModal() {
+            penNameInput.value = memberProfile.name;
+            modalSelectedInk = memberProfile.color || INK_STAMPS[0].hex;
+            renderInkSwatches();
+            registerModal.classList.remove('hidden');
+            registerModal.classList.add('flex');
+            penNameInput.focus();
+        }
+
+        function closeRegisterModal() {
+            registerModal.classList.add('hidden');
+            registerModal.classList.remove('flex');
+        }
+
+        inkSwatchGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ink-hex]');
+            if (btn) {
+                modalSelectedInk = btn.dataset.inkHex;
+                renderInkSwatches();
+            }
+        });
+
+        document.getElementById('open-register-btn').addEventListener('click', openRegisterModal);
+        document.getElementById('close-register-modal-btn').addEventListener('click', closeRegisterModal);
+        document.getElementById('cancel-register-btn').addEventListener('click', closeRegisterModal);
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            const chosenName = penNameInput.value.trim();
+            if (!chosenName) return;
+
+            memberProfile = { name: chosenName, color: modalSelectedInk };
+            syncMastheadIdentity();
+            closeRegisterModal();
+
+            try {
+                const profileDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'info');
+                await setDoc(profileDocRef, memberProfile, { merge: true });
+                showParchmentNotice('Pen name & ink inscribed in register!', 'cobalt');
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // Room Passcode Modal Controls
+        function openRoomModal() {
+            roomPasscodeInput.value = activeRoomCode === 'COMMON-FOLIO' ? '' : activeRoomCode;
+            roomModal.classList.remove('hidden');
+            roomModal.classList.add('flex');
+            roomPasscodeInput.focus();
+        }
+        function closeRoomModal() {
+            roomModal.classList.add('hidden');
+            roomModal.classList.remove('flex');
+        }
+
+        document.getElementById('open-room-modal-btn').addEventListener('click', openRoomModal);
+        document.getElementById('close-room-modal-btn').addEventListener('click', closeRoomModal);
+        document.getElementById('cancel-room-btn').addEventListener('click', closeRoomModal);
+
+        document.getElementById('reset-common-room-btn').addEventListener('click', () => {
+            activeRoomCode = 'COMMON-FOLIO';
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            closeRoomModal();
+            subscribeToActiveLedgerRoom();
+            showParchmentNotice('Returned to Common Folio ledger.', 'cobalt');
+        });
+
+        roomForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const raw = roomPasscodeInput.value.trim().replace(/[^a-zA-Z0-9-_]/g, '').toUpperCase();
+            activeRoomCode = raw || 'COMMON-FOLIO';
+            if (activeRoomCode === 'COMMON-FOLIO') {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            } else {
+                window.location.hash = `room=${encodeURIComponent(activeRoomCode)}`;
+            }
+            closeRoomModal();
+            subscribeToActiveLedgerRoom();
+            showParchmentNotice(`Entered Ledger Room: ${activeRoomCode}`, 'vermilion');
+        });
+
+        // Almanac Modal Controls
+        function openAlmanacModal() {
+            almanacModal.classList.remove('hidden');
+            almanacModal.classList.add('flex');
+            document.getElementById('event-title-input').focus();
+        }
+        function closeAlmanacModal() {
+            almanacModal.classList.add('hidden');
+            almanacModal.classList.remove('flex');
+        }
+
+        document.getElementById('open-almanac-modal-btn').addEventListener('click', openAlmanacModal);
+        document.getElementById('close-almanac-modal-btn').addEventListener('click', closeAlmanacModal);
+        document.getElementById('cancel-almanac-btn').addEventListener('click', closeAlmanacModal);
+        almanacForm.addEventListener('submit', addAlmanacEvent);
+
+        // Expunge Modal Controls
+        function closeExpungeModal() {
+            dispatchToExpunge = null;
+            expungeModal.classList.add('hidden');
+            expungeModal.classList.remove('flex');
+        }
+        document.getElementById('cancel-expunge-btn').addEventListener('click', closeExpungeModal);
+        document.getElementById('confirm-expunge-btn').addEventListener('click', expungeDispatch);
+
+        // Copy Buttons
+        document.getElementById('copy-folio-id-btn').addEventListener('click', () => {
+            if (currentUser) copyTextFallback(currentUser.uid, 'Full Ledger Folio ID copied!');
+        });
+        document.getElementById('copy-ledger-link-btn').addEventListener('click', () => {
+            copyTextFallback(window.location.href, `Invite link copied (Room: ${activeRoomCode})!`);
+        });
+
+        // Boot Telegraph
+        initializeTelegraphAuth();
+    </script>
+</body>
+</html>
